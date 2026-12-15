@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lusy & Aditya — The Engagement Invitation</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Pinyon Script, Caveat, Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            bg: '#FAF5EE',
+                            pattern: '#F0E5D6',
+                            card: '#FCF9F4',
+                            flap: '#F4ECE1'
+                        },
+                        mahogany: {
+                            DEFAULT: '#581F18',
+                            dark: '#3E140E',
+                            accent: '#7E382E',
+                            light: '#9B4D42'
+                        },
+                        earthy: {
+                            mocca: '#9E7B66',
+                            nude: '#DEC3AE',
+                            ivory: '#FCF9F4'
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Pinyon Script"', 'cursive'],
+                        handwritten: ['"Caveat"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           1. VINTAGE STATIONERY BACKGROUND & BASE STYLES
+        ========================================================= */
+        :root {
+            --bg-cream: #FAF5EE;
+            --pattern-oval: #EFE4D4;
+            --mahogany: #581F18;
+            --mahogany-dark: #3E140E;
+            --mahogany-accent: #7E382E;
+            --mocca: #9E7B66;
+            --nude: #DEC3AE;
+            --ivory: #FCF9F4;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--mahogany);
+            font-family: 'Caveat', cursive;
+            overflow-x: hidden;
+            /* Delicate repeating subtle oval/polka pattern matching vintage textured paper */
+            background-image: 
+                radial-gradient(ellipse 6px 10px at 14px 18px, var(--pattern-oval) 58%, transparent 62%),
+                radial-gradient(ellipse 6px 10px at 42px 46px, var(--pattern-oval) 58%, transparent 62%);
+            background-size: 56px 56px;
+        }
+
+        /* Subtle paper grain overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* =========================================================
+           2. 3D INTERACTIVE ENVELOPE & WAX SEAL STYLES
+        ========================================================= */
+        #envelope-screen {
+            background-color: var(--bg-cream);
+            background-image: 
+                radial-gradient(ellipse 6px 10px at 14px 18px, var(--pattern-oval) 58%, transparent 62%),
+                radial-gradient(ellipse 6px 10px at 42px 46px, var(--pattern-oval) 58%, transparent 62%);
+            background-size: 56px 56px;
+            transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.85s ease, transform 0.85s ease;
+        }
+
+        #envelope-screen.hidden-screen {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(1.03);
+        }
+
+        .envelope-wrapper {
+            perspective: 1200px;
+            width: 100%;
+            max-width: 440px;
+            aspect-ratio: 1.48 / 1;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-4px);
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #EFE5D8;
+            box-shadow: 0 18px 40px -12px rgba(62, 20, 14, 0.22), 0 4px 12px rgba(88, 31, 24, 0.08);
+            border: 1px solid rgba(126, 56, 46, 0.35);
+            overflow: visible;
+        }
+
+        /* Inner Invitation Card that peeks out when opened */
+        .inner-card {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            bottom: 8%;
+            height: 82%;
+            background: #FCF9F4;
+            border: 1px solid rgba(126, 56, 46, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            z-index: 2;
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
+            box-shadow: 0 2px 10px rgba(62, 20, 14, 0.08);
+        }
+
+        .envelope-wrapper.opened .inner-card {
+            transform: translateY(-42%);
+        }
+
+        /* Crisp SVG Envelope Flaps with Mahogany Hairlines */
+        .envelope-front-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* Top Flap with 3D Hinge Animation */
+        .envelope-top-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 62%;
+            z-index: 5;
+            transform-origin: top center;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s linear 0.35s;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.opened .envelope-top-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Realistic 3D Shaded Mahogany Wax Seal */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Organic wax-like multi-layered radial gradient */
+            background: radial-gradient(circle at 32% 28%, #833227 0%, #581F18 48%, #3E140E 88%, #2B0C08 100%);
+            box-shadow: 
+                0 6px 14px rgba(43, 12, 8, 0.45),
+                0 2px 4px rgba(43, 12, 8, 0.3),
+                inset 0 2px 4px rgba(255, 228, 214, 0.25),
+                inset 0 -3px 6px rgba(25, 6, 4, 0.65);
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+        }
+
+        /* Inner stamped rim of the wax seal */
+        .wax-seal::before {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(250, 245, 238, 0.28);
+            box-shadow: inset 0 1px 3px rgba(30, 8, 5, 0.6), 0 1px 1px rgba(255, 228, 214, 0.18);
+        }
+
+        /* Subtle irregular organic outer edge on wax seal */
+        .wax-seal::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 52% 48% 51% 49% / 49% 52% 48% 51%;
+            border: 2px solid rgba(62, 20, 14, 0.35);
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.opened .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -65%) scale(0.75);
+            pointer-events: none;
+        }
+
+        /* Gentle floating pulse for "Tap to open" */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); opacity: 0.85; }
+            50% { transform: translateY(-4px); opacity: 1; }
+        }
+
+        .tap-prompt {
+            animation: gentleFloat 2.6s ease-in-out infinite;
+        }
+
+        /* =========================================================
+           3. HAND-DRAWN WAVY BOXES & SCROLL REVEAL
+        ========================================================= */
+        .wavy-frame-container {
+            position: relative;
+        }
+
+        .wavy-border-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        /* Scroll reveal animations */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Dress code filter pill buttons */
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active {
+            background-color: #581F18;
+            color: #FAF5EE;
+            border-color: #581F18;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF5EE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DEC3AE;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7E382E;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-mahogany selection:text-cream-bg">
+
+    <!-- Background Music (Ganti 'backsound.mp3' dengan nama file lagu MP3 kamu) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="backsound.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- =========================================================
+         SECTION 1: ENVELOPE OPENING COVER (#envelope-screen)
+    ========================================================= -->
+    <section id="envelope-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-5 py-8">
+        
+        <!-- Top Couple Header -->
+        <div class="text-center mb-7 sm:mb-9">
+            <p class="font-serif italic text-mahogany-accent text-sm sm:text-base tracking-[0.22em] uppercase mb-1">
+                Engagement Celebration
+            </p>
+            <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-mahogany leading-tight tracking-wide">
+                Lusy <span class="text-4xl sm:text-5xl text-mahogany-accent">&amp;</span> Aditya
+            </h1>
+            <p class="font-handwritten text-xl sm:text-2xl text-mahogany-accent tracking-[0.18em] mt-1">
+                26 &bull; December &bull; 2026
+            </p>
+        </div>
+
+        <!-- Interactive 3D Cream Paper Envelope -->
+        <div id="envelope-trigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="Tap to open engagement invitation envelope">
+            <div class="envelope-body rounded-sm">
+                
+                <!-- Peek-out Invitation Card Inside -->
+                <div class="inner-card rounded-sm">
+                    <span class="font-serif italic text-xs tracking-[0.2em] uppercase text-mahogany-accent">You Are Invited</span>
+                    <p class="font-script text-3xl text-mahogany mt-1">Lusy &amp; Aditya</p>
+                    <p class="font-handwritten text-base text-earthy-mocca mt-0.5">We're Getting Engaged!</p>
+                </div>
+
+                <!-- Left, Right, and Bottom Envelope Flaps (SVG for crisp hairline borders) -->
+                <svg class="envelope-front-svg" viewBox="0 0 440 298" preserveAspectRatio="none" aria-hidden="true">
+                    <!-- Left Pocket Flap -->
+                    <polygon points="0,0 226,154 0,298" fill="#F2E9DD" stroke="#7E382E" stroke-width="1.25" stroke-opacity="0.65" />
+                    <!-- Right Pocket Flap -->
+                    <polygon points="440,0 214,154 440,298" fill="#EFE4D6" stroke="#7E382E" stroke-width="1.25" stroke-opacity="0.65" />
+                    <!-- Bottom Folded Flap -->
+                    <polygon points="0,298 220,142 440,298" fill="#FCF9F4" stroke="#7E382E" stroke-width="1.35" stroke-opacity="0.75" />
+                </svg>
+
+                <!-- Top Triangular Flap (Animates Open in 3D) -->
+                <div class="envelope-top-flap">
+                    <svg class="w-full h-full drop-shadow-sm" viewBox="0 0 440 185" preserveAspectRatio="none" aria-hidden="true">
+                        <polygon points="0,0 440,0 220,178" fill="#FCF9F4" stroke="#7E382E" stroke-width="1.35" stroke-opacity="0.8" />
+                    </svg>
+                </div>
+
+                <!-- Realistic 3D Mahogany Brown Wax Seal with Embossed Cream Monogram -->
+                <div class="wax-seal" aria-hidden="true">
+                    <span class="font-script text-2xl sm:text-[26px] text-cream-card tracking-tighter drop-shadow-[0_1px_1px_rgba(30,8,5,0.85)] select-none">
+                        L&amp;A
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Prompt -->
+        <button id="tap-open-btn" type="button" class="tap-prompt mt-7 sm:mt-9 font-handwritten text-2xl sm:text-[26px] text-mahogany-accent hover:text-mahogany transition-colors focus:outline-none">
+            Tap to open
+        </button>
+
+    </section>
+
+
+    <!-- =========================================================
+         MAIN SCROLLABLE ENGAGEMENT INVITATION CONTENT
+    ========================================================= -->
+    <main id="invitation-content" class="relative z-10 max-w-2xl mx-auto px-5 sm:px-8 pt-14 pb-20 opacity-0 transition-opacity duration-700">
+        
+        <!-- Subtle Top Bar with Replay "Close Envelope" Button -->
+        <div class="flex justify-end mb-4">
+            <button id="close-envelope-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-mahogany-accent/40 bg-cream-card/80 backdrop-blur-sm text-mahogany-accent hover:bg-mahogany hover:text-cream-bg transition-all text-sm font-serif italic shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Close Envelope</span>
+            </button>
+        </div>
+
+
+        <!-- =========================================================
+             SECTION 2: JOYFUL ENGAGEMENT ANNOUNCEMENT
+        ========================================================= -->
+        <header class="reveal-section text-center pt-2 pb-10">
+            <p class="font-serif italic text-mahogany-accent text-sm sm:text-base tracking-[0.25em] uppercase mb-2">
+                The Engagement of
+            </p>
+            <h2 class="font-script text-5xl sm:text-6xl md:text-7xl text-mahogany leading-tight">
+                Lusy <span class="text-4xl sm:text-5xl text-mahogany-accent">&amp;</span> Aditya
+            </h2>
+            <p class="font-handwritten text-2xl sm:text-[26px] text-mahogany-accent tracking-[0.18em] mt-1">
+                26 &bull; December &bull; 2026
+            </p>
+
+            <!-- Hand-drawn Mahogany Fine-Line Celebratory Toast Glasses SVG -->
+            <div class="flex justify-center my-6">
+                <svg class="w-28 h-24 text-mahogany-accent" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Sparkles / Celebration Rays -->
+                    <path d="M70 10V20M56 15L61 23M84 15L79 23M47 26L54 31M93 26L86 31" stroke="#7E382E" stroke-width="1.4" stroke-linecap="round"/>
+                    <!-- Left Champagne Coupe Glass -->
+                    <g transform="rotate(-14 52 65)">
+                        <path d="M32 42C32 54 41 61 52 61C63 61 72 54 72 42H32Z" fill="#FCF9F4" stroke="#581F18" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M35 48C42 50 62 47 69 48" stroke="#9E7B66" stroke-width="1.1" stroke-linecap="round"/>
+                        <path d="M52 61V95" stroke="#581F18" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M39 95H65" stroke="#581F18" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
+                    <!-- Right Champagne Coupe Glass -->
+                    <g transform="rotate(14 88 65)">
+                        <path d="M68 42C68 54 77 61 88 61C99 61 108 54 108 42H68Z" fill="#FCF9F4" stroke="#581F18" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M71 48C78 47 98 50 105 48" stroke="#9E7B66" stroke-width="1.1" stroke-linecap="round"/>
+                        <path d="M88 61V95" stroke="#581F18" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M75 95H101" stroke="#581F18" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
+                    <!-- Delicate Heart Floating Between -->
+                    <path d="M70 33C68.5 30.5 64.5 30.5 64.5 34C64.5 37 70 40.5 70 40.5C70 40.5 75.5 37 75.5 34C75.5 30.5 71.5 30.5 70 33Z" fill="#7E382E"/>
+                </svg>
+            </div>
+
+            <!-- Heartfelt English Engagement Announcement -->
+            <div class="max-w-lg mx-auto px-2">
+                <h3 class="font-handwritten text-3xl sm:text-4xl text-mahogany font-semibold mb-3">
+                    We're Finally Getting Engaged!
+                </h3>
+                <p class="font-handwritten text-xl sm:text-2xl text-mahogany-accent leading-relaxed">
+                    "After every prayer, laugh, and chapter that brought us here, we are overjoyed to finally say: we're getting engaged! Please join us as we celebrate this meaningful milestone with the people we love most."
+                </p>
+            </div>
+        </header>
+
+
+        <!-- Decorative Horizontal Ribbon Bow Divider -->
+        <div class="reveal-section flex items-center justify-center my-4" aria-hidden="true">
+            <svg class="w-full max-w-md h-10" viewBox="0 0 400 40" fill="none">
+                <path d="M10 22 Q 100 16, 185 21" stroke="#7E382E" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M215 21 Q 300 16, 390 22" stroke="#7E382E" stroke-width="1.3" stroke-linecap="round"/>
+                <!-- Hand-drawn Ribbon Bow -->
+                <path d="M200 21 C190 11, 178 13, 182 21 C185 26, 195 23, 200 21 Z" stroke="#581F18" stroke-width="1.4" fill="#FAF5EE"/>
+                <path d="M200 21 C210 11, 222 13, 218 21 C215 26, 205 23, 200 21 Z" stroke="#581F18" stroke-width="1.4" fill="#FAF5EE"/>
+                <path d="M198 22 L191 34 M202 22 L209 34" stroke="#581F18" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="200" cy="21" r="2.5" fill="#581F18"/>
+            </svg>
+        </div>
+
+
+        <!-- =========================================================
+             SECTION 3: OUR NAMES & PHOTO
+        ========================================================= -->
+        <section class="reveal-section py-10 text-center">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-10 max-w-xl mx-auto">
+                
+                <!-- Circular Portrait Frame with Soft Halo -->
+                <div class="flex flex-col items-center">
+                    <div class="relative p-2.5 rounded-full border border-mahogany-accent/35 bg-cream-card/70 shadow-[0_10px_30px_-8px_rgba(88,31,24,0.18)]">
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-2 border-mahogany-accent relative bg-earthy-nude/30">
+                            <img 
+                                id="couple-photo"
+                                src="couple.jpeg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/500x500/DEC3AE/581F18?text=Lusy+%26+Aditya';"
+                                alt="Lusy and Aditya Engagement Portrait" 
+                                class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Couple Names & Romantic Caption -->
+                <div class="text-center md:text-left max-w-xs">
+                    <p class="font-serif italic text-xs tracking-[0.22em] uppercase text-earthy-mocca mb-1">
+                        The Bride-to-Be
+                    </p>
+                    <h3 class="font-script text-4xl sm:text-[42px] text-mahogany leading-none">
+                        Lusy
+                    </h3>
+
+                    <div class="my-3 flex items-center justify-center md:justify-start gap-2">
+                        <span class="h-[1px] w-8 bg-mahogany-accent/40"></span>
+                        <span class="font-script text-2xl text-mahogany-accent">&amp;</span>
+                        <span class="h-[1px] w-8 bg-mahogany-accent/40"></span>
+                    </div>
+
+                    <p class="font-serif italic text-xs tracking-[0.22em] uppercase text-earthy-mocca mb-1">
+                        The Groom-to-Be
+                    </p>
+                    <h3 class="font-script text-4xl sm:text-[42px] text-mahogany leading-none">
+                        Aditya
+                    </h3>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             SECTION 4: DRESS CODE WITH COLOR SWATCHES & PHOTO GALLERY
+        ========================================================= -->
+        <section class="reveal-section py-10">
+            <!-- Section Heading with Hand-Drawn Underline -->
+            <div class="text-center mb-7">
+                <h2 class="font-handwritten text-4xl sm:text-5xl text-mahogany font-semibold inline-block relative pb-2">
+                    Dress Code
+                    <!-- Hand-drawn brush underline SVG -->
+                    <svg class="w-full h-3 absolute left-0 -bottom-1" viewBox="0 0 180 12" fill="none" preserveAspectRatio="none">
+                        <path d="M3 7 C 50 3, 130 10, 177 5" stroke="#7E382E" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M18 10 C 75 8, 125 11, 162 8" stroke="#9E7B66" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                </h2>
+                <p class="font-handwritten text-xl sm:text-2xl text-mahogany-accent max-w-md mx-auto mt-4 leading-snug">
+                    We kindly encourage you to wear warm, earthy attire in harmony with our celebration palette:
+                </p>
+            </div>
+
+            <!-- Four Aesthetic Circular Color Swatches -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-md mx-auto mb-9 px-2">
+                <!-- Swatch 1: Mahogany Brown -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#581F18] border-2 border-[#3E140E] shadow-md ring-4 ring-cream-card transition-transform duration-300 group-hover:scale-105"></div>
+                    <span class="font-handwritten text-xl text-mahogany font-semibold mt-2">Mahogany</span>
+                    <span class="font-serif italic text-xs text-earthy-mocca">Deep Brown</span>
+                </div>
+
+                <!-- Swatch 2: Mocca -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#9E7B66] border-2 border-[#7E382E]/60 shadow-md ring-4 ring-cream-card transition-transform duration-300 group-hover:scale-105"></div>
+                    <span class="font-handwritten text-xl text-mahogany font-semibold mt-2">Mocca</span>
+                    <span class="font-serif italic text-xs text-earthy-mocca">Warm Taupe</span>
+                </div>
+
+                <!-- Swatch 3: Nude -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#DEC3AE] border-2 border-[#9E7B66]/60 shadow-md ring-4 ring-cream-card transition-transform duration-300 group-hover:scale-105"></div>
+                    <span class="font-handwritten text-xl text-mahogany font-semibold mt-2">Nude</span>
+                    <span class="font-serif italic text-xs text-earthy-mocca">Soft Sand</span>
+                </div>
+
+                <!-- Swatch 4: White -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FCF9F4] border-2 border-[#DEC3AE] shadow-md ring-4 ring-cream-card transition-transform duration-300 group-hover:scale-105"></div>
+                    <span class="font-handwritten text-xl text-mahogany font-semibold mt-2">White</span>
+                    <span class="font-serif italic text-xs text-earthy-mocca">Ivory Cream</span>
+                </div>
+            </div>
+
+            <!-- Outfit Reference Gallery Container with Hand-Drawn Wavy Border -->
+            <div class="wavy-frame-container p-6 sm:p-8 bg-cream-card/55 rounded-2xl">
+                <!-- Hand-Drawn Wavy Border & Corner Ribbon Bows -->
+                <svg class="wavy-border-svg" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M 16 14 Q 150 6, 300 14 T 584 14 Q 592 210, 584 406 Q 450 414, 300 406 T 16 406 Q 8 210, 16 14 Z" 
+                          fill="none" stroke="#7E382E" stroke-width="1.5" stroke-opacity="0.7" />
+                </svg>
+                <!-- Top-Right Corner Ribbon Bow -->
+                <svg class="w-12 h-12 absolute -top-4 -right-3 pointer-events-none" viewBox="0 0 50 50" fill="none" aria-hidden="true">
+                    <path d="M25 25 C14 14, 6 20, 14 27 C19 31, 23 27, 25 25 Z" fill="#FAF5EE" stroke="#581F18" stroke-width="1.5"/>
+                    <path d="M25 25 C36 14, 44 20, 36 27 C31 31, 27 27, 25 25 Z" fill="#FAF5EE" stroke="#581F18" stroke-width="1.5"/>
+                    <path d="M23 27 L15 42 M27 27 L35 42" stroke="#581F18" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="25" cy="25" r="2.8" fill="#581F18"/>
+                </svg>
+                <!-- Bottom-Left Corner Ribbon Bow -->
+                <svg class="w-12 h-12 absolute -bottom-4 -left-3 pointer-events-none" viewBox="0 0 50 50" fill="none" aria-hidden="true">
+                    <path d="M25 25 C14 14, 6 20, 14 27 C19 31, 23 27, 25 25 Z" fill="#FAF5EE" stroke="#581F18" stroke-width="1.5"/>
+                    <path d="M25 25 C36 14, 44 20, 36 27 C31 31, 27 27, 25 25 Z" fill="#FAF5EE" stroke="#581F18" stroke-width="1.5"/>
+                    <path d="M23 27 L15 42 M27 27 L35 42" stroke="#581F18" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="25" cy="25" r="2.8" fill="#581F18"/>
+                </svg>
+
+                <!-- Filter Tabs ("All Inspo", "Ladies", "Gentlemen") -->
+                <div class="relative z-10 flex flex-wrap items-center justify-center gap-2.5 mb-6">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full border border-mahogany-accent/50 font-serif italic text-sm tracking-wide">
+                        All Inspo
+                    </button>
+                    <button type="button" data-filter="ladies" class="filter-btn px-4 py-1.5 rounded-full border border-mahogany-accent/50 bg-cream-card text-mahogany font-serif italic text-sm tracking-wide hover:bg-earthy-nude/30">
+                        Ladies
+                    </button>
+                    <button type="button" data-filter="gentlemen" class="filter-btn px-4 py-1.5 rounded-full border border-mahogany-accent/50 bg-cream-card text-mahogany font-serif italic text-sm tracking-wide hover:bg-earthy-nude/30">
+                        Gentlemen
+                    </button>
+                </div>
+
+                <!-- Outfit Reference Grid (4 Curated Warm Earthy Photos) -->
+                <div id="dresscode-grid" class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                    
+                    <!-- Outfit 1: Ladies - Mahogany & Satin Dress -->
+                    <div class="outfit-card group cursor-pointer rounded-xl overflow-hidden border border-mahogany-accent/30 bg-cream-bg shadow-sm" 
+                         data-category="ladies"
+                         data-caption="Ladies — Mahogany & Warm Brown">
+                        <div class="aspect-[3/4] overflow-hidden relative">
+                            <img 
+                                src="outfit1.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/300x400/581F18/FAF5EE?text=Mahogany+Dress';"
+                                alt="Ladies Mahogany Brown Dress Inspiration" 
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-cream-card/90 text-mahogany font-serif italic text-[11px]">
+                                Ladies &bull; Mahogany
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Outfit 2: Ladies - Nude / Ivory Lace & Silk -->
+                    <div class="outfit-card group cursor-pointer rounded-xl overflow-hidden border border-mahogany-accent/30 bg-cream-bg shadow-sm" 
+                         data-category="ladies"
+                         data-caption="Ladies — Nude & White Dress">
+                        <div class="aspect-[3/4] overflow-hidden relative">
+                            <img 
+                                src="outfit2.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/300x400/DEC3AE/581F18?text=Nude+%26+White';"
+                                alt="Ladies Nude and White Dress Inspiration" 
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-cream-card/90 text-mahogany font-serif italic text-[11px]">
+                                Ladies &bull; Nude / White
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Outfit 3: Gentlemen - Mocca & Brown Tailored Suit -->
+                    <div class="outfit-card group cursor-pointer rounded-xl overflow-hidden border border-mahogany-accent/30 bg-cream-bg shadow-sm" 
+                         data-category="gentlemen"
+                         data-caption="Gentlemen — Mocca & Earthy Brown">
+                        <div class="aspect-[3/4] overflow-hidden relative">
+                            <img 
+                                src="outfit3.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/300x400/9E7B66/FAF5EE?text=Mocca+Suit';"
+                                alt="Gentlemen Mocca Brown Suit Inspiration" 
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-cream-card/90 text-mahogany font-serif italic text-[11px]">
+                                Gentlemen &bull; Mocca
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Outfit 4: Gentlemen - Crisp White & Nude Linen Shirt -->
+                    <div class="outfit-card group cursor-pointer rounded-xl overflow-hidden border border-mahogany-accent/30 bg-cream-bg shadow-sm" 
+                         data-category="gentlemen"
+                         data-caption="Gentlemen — Crisp White Shirt with Nude Trousers">
+                        <div class="aspect-[3/4] overflow-hidden relative">
+                            <img 
+                                src="outfit4.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/300x400/FCF9F4/581F18?text=White+%26+Nude';"
+                                alt="Gentlemen White and Nude Attire Inspiration" 
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-cream-card/90 text-mahogany font-serif italic text-[11px]">
+                                Gentlemen &bull; White
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+                <p class="relative z-10 text-center font-serif italic text-xs text-earthy-mocca mt-4">
+                    Tap any outfit card to enlarge reference
+                </p>
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             SECTION 5: DATE & VENUE + COUNTDOWN & CALENDAR
+        ========================================================= -->
+        <section class="reveal-section py-10">
+            
+            <!-- Signature Hand-Drawn Wavy Venue Box with Opposite Corner Ribbon Bows -->
+            <div class="wavy-frame-container p-7 sm:p-10 bg-cream-card/70 rounded-2xl text-center shadow-[0_12px_32px_-16px_rgba(88,31,24,0.16)]">
+                <!-- Hand-Drawn Wavy Border -->
+                <svg class="wavy-border-svg" viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M 16 14 Q 150 5, 300 14 T 584 14 Q 593 220, 584 426 Q 450 435, 300 426 T 16 426 Q 7 220, 16 14 Z" 
+                          fill="none" stroke="#7E382E" stroke-width="1.6" stroke-opacity="0.75" />
+                </svg>
+
+                <!-- Top-Right Corner Ribbon Bow -->
+                <svg class="w-14 h-14 absolute -top-5 -right-4 pointer-events-none" viewBox="0 0 50 50" fill="none" aria-hidden="true">
+                    <path d="M25 25 C13 13, 5 20, 13 28 C18 32, 23 27, 25 25 Z" fill="#FAF5EE" stroke="#581F18" stroke-width="1.5"/>
+                    <path d="M25 25 C37 13, 45 20, 37 28 C32 32, 27 27, 25 25 Z" fill="#FAF5EE" stroke="#581F18" stroke-width="1.5"/>
+                    <path d="M23 27 L14 44 M27 27 L36 44" stroke="#581F18" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="25" cy="25" r="3" fill="#581F18"/>
+                </svg>
+
+                <!-- Bottom-Left Corner Ribbon Bow -->
+                <svg class="w-14 h-14 absolute -bottom-5 -left-4 pointer-events-none" viewBox="0 0 50 50" fill="none" aria-hidden="true">
+                    <path d="M25 25 C13 13, 5 20, 13 28 C18 32, 23 27, 25 25 Z" fill="#FAF5EE" stroke="#581F18" stroke-width="1.5"/>
+                    <path d="M25 25 C37 13, 45 20, 37 28 C32 32, 27 27, 25 25 Z" fill="#FAF5EE" stroke="#581F18" stroke-width="1.5"/>
+                    <path d="M23 27 L14 44 M27 27 L36 44" stroke="#581F18" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="25" cy="25" r="3" fill="#581F18"/>
+                </svg>
+
+                <!-- Fine-Line Mahogany Illustration: Interlocking Engagement Rings & Botanicals -->
+                <div class="relative z-10 flex justify-center mb-4">
+                    <svg class="w-32 h-24" viewBox="0 0 160 115" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Delicate Botanical Leaves Left & Right -->
+                        <path d="M48 82 C30 78, 22 65, 25 54 C35 58, 44 68, 48 82 Z" stroke="#7E382E" stroke-width="1.3" fill="#FAF5EE"/>
+                        <path d="M40 86 C22 88, 14 80, 14 70 C24 72, 34 78, 40 86 Z" stroke="#9E7B66" stroke-width="1.2" fill="#FAF5EE"/>
+                        <path d="M112 82 C130 78, 138 65, 135 54 C125 58, 116 68, 112 82 Z" stroke="#7E382E" stroke-width="1.3" fill="#FAF5EE"/>
+                        <path d="M120 86 C138 88, 146 80, 146 70 C136 72, 126 78, 120 86 Z" stroke="#9E7B66" stroke-width="1.2" fill="#FAF5EE"/>
+                        
+                        <!-- Diamond Solitaire Engagement Ring (Left) -->
+                        <circle cx="67" cy="64" r="21" stroke="#581F18" stroke-width="1.8"/>
+                        <circle cx="67" cy="64" r="18" stroke="#9E7B66" stroke-width="0.9"/>
+                        <!-- Diamond Crown -->
+                        <polygon points="67,30 59,38 67,43 75,38" fill="#FCF9F4" stroke="#581F18" stroke-width="1.4" stroke-linejoin="round"/>
+                        <path d="M59 38H75M63 34L67 43L71 34" stroke="#7E382E" stroke-width="0.9"/>
+                        <!-- Diamond Sparkle Rays -->
+                        <path d="M67 20V25M54 25L57 28M80 25L77 28" stroke="#7E382E" stroke-width="1.2" stroke-linecap="round"/>
+
+                        <!-- Classic Band Ring (Right, Interlocking) -->
+                        <circle cx="93" cy="64" r="21" stroke="#7E382E" stroke-width="1.8"/>
+                        <circle cx="93" cy="64" r="18" stroke="#DEC3AE" stroke-width="1"/>
+                    </svg>
+                </div>
+
+                <!-- Event Title with Hand-Drawn Underline -->
+                <div class="relative z-10 mb-5">
+                    <h2 class="font-handwritten text-4xl sm:text-5xl text-mahogany font-semibold inline-block relative pb-1.5">
+                        The Engagement
+                        <svg class="w-full h-3 absolute left-0 -bottom-1" viewBox="0 0 220 12" fill="none" preserveAspectRatio="none">
+                            <path d="M4 7 C 65 2, 155 10, 216 5" stroke="#7E382E" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                    </h2>
+                </div>
+
+                <!-- Date, Time & Venue Details -->
+                <div class="relative z-10 space-y-2.5 max-w-md mx-auto">
+                    <p class="font-handwritten text-2xl sm:text-3xl text-mahogany font-medium">
+                        Saturday, December 26, 2026
+                    </p>
+                    <p class="font-handwritten text-xl sm:text-2xl text-mahogany-accent">
+                        9:00 AM &ndash; 12:00 PM
+                    </p>
+
+                    <div class="py-2">
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-mahogany tracking-wide">
+                            The Bride's Residence
+                        </h3>
+                        <p class="font-serif italic text-base sm:text-lg text-mahogany-accent mt-0.5">
+                            Suko, Kemuning (RT 30 / RW 05), Tarik, Sidoarjo
+                        </p>
+                    </div>
+
+                    <!-- Clickable "View Location" Link with Hand-Drawn Map Pin Icon -->
+                    <div class="pt-2">
+                        <a href="https://maps.app.goo.gl/4jtt271af48BUdDWA" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-mahogany-accent/60 bg-cream-bg hover:bg-mahogany hover:text-cream-bg text-mahogany transition-all duration-300 shadow-sm group">
+                            <!-- Hand-drawn Map Pin SVG -->
+                            <svg class="w-4 h-4 text-mahogany-accent group-hover:text-cream-bg transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 21c-4.5-4.8-7-8.4-7-11.5a7 7 0 1 1 14 0c0 3.1-2.5 6.7-7 11.5z"/>
+                                <circle cx="12" cy="9.5" r="2.5"/>
+                            </svg>
+                            <span class="font-handwritten text-xl sm:text-2xl underline decoration-mahogany-accent/60 underline-offset-4 group-hover:decoration-cream-bg">
+                                View Location
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Real-Time Countdown Timer & Add to Calendar -->
+            <div class="mt-10 text-center">
+                <h3 class="font-handwritten text-3xl sm:text-4xl text-mahogany font-medium mb-4">
+                    Counting Down
+                </h3>
+
+                <!-- Countdown Numbers (Days, Hours, Minutes, Seconds) -->
+                <div class="grid grid-cols-4 gap-2 sm:gap-5 max-w-md mx-auto mb-6">
+                    <div class="bg-cream-card/80 border border-mahogany-accent/30 rounded-xl py-3 px-2 shadow-sm">
+                        <span id="cd-days" class="block font-handwritten text-3xl sm:text-4xl font-bold text-mahogany">00</span>
+                        <span class="font-serif italic text-xs sm:text-sm text-mahogany-accent">Days</span>
+                    </div>
+                    <div class="bg-cream-card/80 border border-mahogany-accent/30 rounded-xl py-3 px-2 shadow-sm">
+                        <span id="cd-hours" class="block font-handwritten text-3xl sm:text-4xl font-bold text-mahogany">00</span>
+                        <span class="font-serif italic text-xs sm:text-sm text-mahogany-accent">Hours</span>
+                    </div>
+                    <div class="bg-cream-card/80 border border-mahogany-accent/30 rounded-xl py-3 px-2 shadow-sm">
+                        <span id="cd-minutes" class="block font-handwritten text-3xl sm:text-4xl font-bold text-mahogany">00</span>
+                        <span class="font-serif italic text-xs sm:text-sm text-mahogany-accent">Minutes</span>
+                    </div>
+                    <div class="bg-cream-card/80 border border-mahogany-accent/30 rounded-xl py-3 px-2 shadow-sm">
+                        <span id="cd-seconds" class="block font-handwritten text-3xl sm:text-4xl font-bold text-mahogany">00</span>
+                        <span class="font-serif italic text-xs sm:text-sm text-mahogany-accent">Seconds</span>
+                    </div>
+                </div>
+
+                <!-- Add to Calendar (.ics Download Button) -->
+                <p class="font-handwritten text-xl text-mahogany-accent mb-2.5">
+                    Save the date on your calendar
+                </p>
+                <button id="add-calendar-btn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-mahogany bg-cream-card hover:bg-mahogany hover:text-cream-bg text-mahogany font-handwritten text-xl sm:text-2xl transition-all duration-300 shadow-sm">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <span>Add to Calendar</span>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             SECTION 6: THANK YOU NOTE & ARCHITECTURAL SKETCH FOOTER
+        ========================================================= -->
+        <footer class="reveal-section pt-8 pb-6 text-center">
+            
+            <!-- Ribbon Bow Section Divider -->
+            <div class="flex items-center justify-center mb-8" aria-hidden="true">
+                <svg class="w-full max-w-md h-10" viewBox="0 0 400 40" fill="none">
+                    <path d="M10 22 Q 100 16, 185 21" stroke="#7E382E" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M215 21 Q 300 16, 390 22" stroke="#7E382E" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M200 21 C190 11, 178 13, 182 21 C185 26, 195 23, 200 21 Z" stroke="#581F18" stroke-width="1.4" fill="#FAF5EE"/>
+                    <path d="M200 21 C210 11, 222 13, 218 21 C215 26, 205 23, 200 21 Z" stroke="#581F18" stroke-width="1.4" fill="#FAF5EE"/>
+                    <path d="M198 22 L191 34 M202 22 L209 34" stroke="#581F18" stroke-width="1.3" stroke-linecap="round"/>
+                    <circle cx="200" cy="21" r="2.5" fill="#581F18"/>
+                </svg>
+            </div>
+
+            <!-- Heartfelt English Thank You Message -->
+            <div class="max-w-lg mx-auto px-3">
+                <h2 class="font-handwritten text-3xl sm:text-4xl text-mahogany font-semibold mb-3">
+                    Thank You
+                </h2>
+                <p class="font-handwritten text-xl sm:text-2xl text-mahogany-accent leading-relaxed">
+                    "Thank you for your love, prayers, and presence as we take this first step toward forever. Having you celebrate our engagement means the world to us."
+                </p>
+                <p class="font-script text-3xl sm:text-4xl text-mahogany mt-4">
+                    With love, Lusy &amp; Aditya
+                </p>
+            </div>
+
+            <!-- Romantic Fine-Line Mahogany Ink Architectural Garden Archway & Fountain Sketch SVG -->
+            <div class="mt-10 mb-6 flex justify-center">
+                <svg class="w-full max-w-md h-auto text-mahogany-accent" viewBox="0 0 420 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Classical Garden Balustrade & Upper Pediment -->
+                    <path d="M75 68 L210 26 L345 68" stroke="#581F18" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M92 68 L210 34 L328 68" stroke="#7E382E" stroke-width="1" stroke-linecap="round"/>
+                    <!-- Finial Urns on Top -->
+                    <path d="M205 26 L207 16 L213 16 L215 26 M210 16 V11" stroke="#581F18" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M84 68 L86 58 L92 58 L94 68" stroke="#7E382E" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M326 68 L328 58 L334 58 L336 68" stroke="#7E382E" stroke-width="1.1" stroke-linecap="round"/>
+
+                    <!-- Entablature / Cornice -->
+                    <rect x="82" y="68" width="256" height="14" stroke="#581F18" stroke-width="1.3" fill="#FCF9F4"/>
+                    <line x1="88" y1="75" x2="332" y2="75" stroke="#9E7B66" stroke-width="0.9" stroke-dasharray="4 4"/>
+
+                    <!-- Left & Right Classical Fluted Columns -->
+                    <rect x="94" y="82" width="18" height="142" stroke="#581F18" stroke-width="1.3" fill="#FCF9F4"/>
+                    <line x1="100" y1="86" x2="100" y2="220" stroke="#9E7B66" stroke-width="0.9"/>
+                    <line x1="106" y1="86" x2="106" y2="220" stroke="#9E7B66" stroke-width="0.9"/>
+                    <rect x="90" y="224" width="26" height="10" stroke="#581F18" stroke-width="1.3" fill="#FAF5EE"/>
+
+                    <rect x="308" y="82" width="18" height="142" stroke="#581F18" stroke-width="1.3" fill="#FCF9F4"/>
+                    <line x1="314" y1="86" x2="314" y2="220" stroke="#9E7B66" stroke-width="0.9"/>
+                    <line x1="320" y1="86" x2="320" y2="220" stroke="#9E7B66" stroke-width="0.9"/>
+                    <rect x="304" y="224" width="26" height="10" stroke="#581F18" stroke-width="1.3" fill="#FAF5EE"/>
+
+                    <!-- Central Grand Archway -->
+                    <path d="M132 234 V145 C132 100, 288 100, 288 145 V234" stroke="#581F18" stroke-width="1.5"/>
+                    <path d="M142 234 V148 C142 112, 278 112, 278 148 V234" stroke="#7E382E" stroke-width="1.1"/>
+                    <!-- Keystone at Arch Top -->
+                    <polygon points="204,98 216,98 214,112 206,112" fill="#FAF5EE" stroke="#581F18" stroke-width="1.2"/>
+
+                    <!-- Tiered Courtyard Fountain inside the Arch -->
+                    <path d="M210 144 C204 152, 200 160, 200 166" stroke="#9E7B66" stroke-width="1.1" stroke-dasharray="2 3" stroke-linecap="round"/>
+                    <path d="M210 144 C216 152, 220 160, 220 166" stroke="#9E7B66" stroke-width="1.1" stroke-dasharray="2 3" stroke-linecap="round"/>
+                    <!-- Upper Fountain Basin -->
+                    <path d="M186 168 Q210 177 234 168" stroke="#581F18" stroke-width="1.4" fill="#FCF9F4"/>
+                    <path d="M190 168 L230 168" stroke="#7E382E" stroke-width="1.1"/>
+                    <!-- Fountain Pedestal -->
+                    <path d="M204 174 L201 204 M216 174 L219 204" stroke="#581F18" stroke-width="1.3"/>
+                    <!-- Lower Fountain Pool -->
+                    <ellipse cx="210" cy="212" rx="46" ry="9" fill="#FCF9F4" stroke="#581F18" stroke-width="1.4"/>
+                    <path d="M164 212 V226 Q210 236 256 226 V212" stroke="#581F18" stroke-width="1.4" fill="#FAF5EE"/>
+                    <!-- Ripples in water -->
+                    <path d="M185 212 Q210 216 235 212" stroke="#9E7B66" stroke-width="1"/>
+
+                    <!-- Climbing Botanical Vines & Garden Foliage -->
+                    <path d="M72 234 C62 205, 76 175, 68 145 C62 125, 78 105, 86 90" stroke="#7E382E" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M68 190 C56 186, 52 178, 58 172 C64 176, 68 182, 68 190 Z" fill="#FAF5EE" stroke="#7E382E" stroke-width="1.1"/>
+                    <path d="M71 155 C82 150, 86 142, 80 137 C74 141, 71 148, 71 155 Z" fill="#FAF5EE" stroke="#7E382E" stroke-width="1.1"/>
+
+                    <path d="M348 234 C358 205, 344 175, 352 145 C358 125, 342 105, 334 90" stroke="#7E382E" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M352 190 C364 186, 368 178, 362 172 C356 176, 352 182, 352 190 Z" fill="#FAF5EE" stroke="#7E382E" stroke-width="1.1"/>
+                    <path d="M349 155 C338 150, 334 142, 340 137 C346 141, 349 148, 349 155 Z" fill="#FAF5EE" stroke="#7E382E" stroke-width="1.1"/>
+
+                    <!-- Foreground Stone Steps & Garden Path -->
+                    <path d="M45 234 H375" stroke="#581F18" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M65 244 H355" stroke="#7E382E" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M95 254 H325" stroke="#9E7B66" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M140 264 H280" stroke="#DEC3AE" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Final Mahogany Brown Wax-Seal Monogram ("L & A") -->
+            <div class="flex flex-col items-center justify-center mt-2">
+                <div class="w-16 h-16 rounded-full flex items-center justify-center relative shadow-md"
+                     style="background: radial-gradient(circle at 32% 28%, #833227 0%, #581F18 50%, #3E140E 92%); box-shadow: 0 5px 12px rgba(43,12,8,0.35), inset 0 1.5px 3px rgba(255,228,214,0.25);">
+                    <div class="absolute inset-1.5 rounded-full border border-cream-bg/30"></div>
+                    <span class="font-script text-xl text-cream-card tracking-tighter select-none">
+                        L&amp;A
+                    </span>
+                </div>
+                <p class="font-serif italic text-xs text-earthy-mocca mt-4 tracking-widest uppercase">
+                    26 . 12 . 2026
+                </p>
+            </div>
+        </footer>
+
+    </main>
+
+
+    <!-- =========================================================
+         LIGHTBOX MODAL FOR DRESS CODE OUTFIT PREVIEW
+    ========================================================= -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-mahogany-dark/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+        <div class="relative max-w-md w-full bg-cream-card rounded-2xl p-4 border border-mahogany-accent shadow-2xl text-center">
+            <button id="close-lightbox-btn" type="button" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-mahogany text-cream-bg flex items-center justify-center shadow-md hover:bg-mahogany-dark transition-colors" aria-label="Close preview">
+                &times;
+            </button>
+            <div class="rounded-xl overflow-hidden border border-mahogany-accent/30 max-h-[70vh]">
+                <img id="lightbox-img" src="" alt="Outfit Reference Preview" class="w-full h-full object-contain bg-cream-bg" />
+            </div>
+            <p id="lightbox-caption" class="font-handwritten text-2xl text-mahogany mt-3"></p>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         TOAST NOTIFICATION BANNER (NO alert() USED)
+    ========================================================= -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-mahogany text-cream-bg font-handwritten text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        Notification message
+    </div>
+
+    <!-- Floating Music Play/Pause Button -->
+    <button id="music-toggle-btn" type="button" aria-label="Toggle background music"
+        class="fixed bottom-5 right-5 z-30 hidden w-11 h-11 rounded-full border border-mahogany-accent/50 bg-cream-card/90 backdrop-blur-sm text-mahogany shadow-md hover:bg-mahogany hover:text-cream-bg transition-all duration-300 items-center justify-center">
+        <!-- Music On Icon -->
+        <svg id="icon-music-on" class="w-5 h-5 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+        </svg>
+        <!-- Music Off / Muted Icon -->
+        <svg id="icon-music-off" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+            <line x1="2" y1="2" x2="22" y2="22" />
+        </svg>
+    </button>
+
+    <!-- =========================================================
+         JAVASCRIPT INTERACTIVITY
+    ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ---------------------------------------------------------
+               1. ENVELOPE OPENING, CLOSING & BACKSOUND AUTOPLAY
+            --------------------------------------------------------- */
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const envelopeTrigger = document.getElementById('envelope-trigger');
+            const tapOpenBtn = document.getElementById('tap-open-btn');
+            const closeEnvelopeBtn = document.getElementById('close-envelope-btn');
+            const invitationContent = document.getElementById('invitation-content');
+
+            // Backsound Elements & Controls
+            const bgMusic = document.getElementById('bg-music');
+            const musicToggleBtn = document.getElementById('music-toggle-btn');
+            const iconMusicOn = document.getElementById('icon-music-on');
+            const iconMusicOff = document.getElementById('icon-music-off');
+            let isMusicPlaying = false;
+
+            function playBacksound() {
+                if (!bgMusic) return;
+                bgMusic.volume = 0.7;
+                const playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        isMusicPlaying = true;
+                        iconMusicOn.classList.remove('hidden');
+                        iconMusicOff.classList.add('hidden');
+                    }).catch(() => {
+                        isMusicPlaying = false;
+                        iconMusicOn.classList.add('hidden');
+                        iconMusicOff.classList.remove('hidden');
+                    });
+                }
+            }
+
+            function toggleBacksound() {
+                if (!bgMusic) return;
+                if (isMusicPlaying) {
+                    bgMusic.pause();
+                    isMusicPlaying = false;
+                    iconMusicOn.classList.add('hidden');
+                    iconMusicOff.classList.remove('hidden');
+                } else {
+                    playBacksound();
+                }
+            }
+
+            musicToggleBtn.addEventListener('click', toggleBacksound);
+
+            let isOpening = false;
+
+            function openEnvelope() {
+                if (isOpening) return;
+                isOpening = true;
+
+                // Putar backsound otomatis tepat saat amplop diketuk
+                playBacksound();
+
+                // Trigger 3D flap opening & card peek
+                envelopeTrigger.classList.add('opened');
+
+                // Transition into scrollable invitation after flap unfolds
+                setTimeout(() => {
+                    envelopeScreen.classList.add('hidden-screen');
+                    invitationContent.classList.remove('opacity-0');
+                    invitationContent.classList.add('opacity-100');
+                    musicToggleBtn.classList.remove('hidden');
+                    musicToggleBtn.classList.add('flex');
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                    triggerScrollReveals();
+                    isOpening = false;
+                }, 1150);
+            }
+
+            function closeEnvelope() {
+                envelopeTrigger.classList.remove('opened');
+                envelopeScreen.classList.remove('hidden-screen');
+                invitationContent.classList.remove('opacity-100');
+                invitationContent.classList.add('opacity-0');
+                musicToggleBtn.classList.add('hidden');
+                musicToggleBtn.classList.remove('flex');
+            }
+
+            envelopeTrigger.addEventListener('click', openEnvelope);
+            tapOpenBtn.addEventListener('click', openEnvelope);
+            envelopeTrigger.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openEnvelope();
+                }
+            });
+            closeEnvelopeBtn.addEventListener('click', closeEnvelope);
+
+
+            /* ---------------------------------------------------------
+               2. TOAST NOTIFICATION HELPER
+            --------------------------------------------------------- */
+            const toastEl = document.getElementById('toast-notification');
+            let toastTimeout;
+
+            function showToast(message) {
+                toastEl.textContent = message;
+                toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                    toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+                }, 3200);
+            }
+
+
+            /* ---------------------------------------------------------
+               3. DRESS CODE GALLERY FILTER & LIGHTBOX MODAL
+            --------------------------------------------------------- */
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const outfitCards = document.querySelectorAll('.outfit-card');
+            const lightboxModal = document.getElementById('lightbox-modal');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    // Update active tab styling
+                    filterButtons.forEach((b) => {
+                        b.classList.remove('active');
+                        b.classList.add('bg-cream-card', 'text-mahogany');
+                    });
+                    btn.classList.add('active');
+                    btn.classList.remove('bg-cream-card', 'text-mahogany');
+
+                    const selectedFilter = btn.getAttribute('data-filter');
+
+                    outfitCards.forEach((card) => {
+                        const category = card.getAttribute('data-category');
+                        if (selectedFilter === 'all' || category === selectedFilter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // Open Lightbox on Outfit Card Click
+            outfitCards.forEach((card) => {
+                card.addEventListener('click', () => {
+                    const img = card.querySelector('img');
+                    const caption = card.getAttribute('data-caption') || '';
+                    lightboxImg.src = img.src;
+                    lightboxCaption.textContent = caption;
+                    lightboxModal.classList.remove('hidden');
+                    lightboxModal.classList.add('flex');
+                });
+            });
+
+            function closeLightbox() {
+                lightboxModal.classList.add('hidden');
+                lightboxModal.classList.remove('flex');
+            }
+
+            closeLightboxBtn.addEventListener('click', closeLightbox);
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target === lightboxModal) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+
+
+            /* ---------------------------------------------------------
+               4. REAL-TIME COUNTDOWN TIMER (Saturday, December 26, 2026 9:00 AM)
+            --------------------------------------------------------- */
+            const targetDate = new Date('December 26, 2026 09:00:00').getTime();
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance <= 0) {
+                    daysEl.textContent = '00';
+                    hoursEl.textContent = '00';
+                    minutesEl.textContent = '00';
+                    secondsEl.textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+
+            /* ---------------------------------------------------------
+               5. ADD TO CALENDAR (.ICS FILE GENERATOR)
+            --------------------------------------------------------- */
+            const addCalendarBtn = document.getElementById('add-calendar-btn');
+
+            addCalendarBtn.addEventListener('click', () => {
+                const icsContent = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Lusy & Aditya Engagement//EN',
+                    'CALSCALE:GREGORIAN',
+                    'BEGIN:VEVENT',
+                    'SUMMARY:The Engagement of Lusy & Aditya',
+                    'DTSTART:20261226T020000Z',
+                    'DTEND:20261226T050000Z',
+                    "LOCATION:The Bride's Residence, Dsn. Suko, Ds. Kemuning RT 30 RW 05, Kec. Tarik",
+                    'DESCRIPTION:Join us as we celebrate the engagement of Lusy & Aditya! Dress code: Mahogany Brown, Mocca, Nude, or White.',
+                    'STATUS:CONFIRMED',
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', 'Lusy-Aditya-Engagement.ics');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast('Calendar invite downloaded!');
+            });
+
+
+            /* ---------------------------------------------------------
+               6. SMOOTH SCROLL-REVEAL OBSERVER
+            --------------------------------------------------------- */
+            const revealElements = document.querySelectorAll('.reveal-section');
+
+            function triggerScrollReveals() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                revealElements.forEach((el) => observer.observe(el));
+            }
+        });
+    </script>
+</body>
+</html>
